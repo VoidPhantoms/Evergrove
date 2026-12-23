@@ -1,0 +1,2 @@
+[functions.notify-new-gift]
+verify_jwt = false
