@@ -13,10 +13,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+  </script>
+
   <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Evergrove cinematic visual upgrade -->
+  <link rel="stylesheet" href="./evergrove-cinematic.css" />
+
   <title>Evergrove — a little wonder, shared</title>
 </head>
+
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
@@ -24,13 +33,20 @@
 
   <header class="topbar" id="topbar">
     <a class="brand" href="#home" aria-label="Evergrove home">
-      <span class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/><circle cx="22" cy="8" r="2.1" fill="#f6d89b"/></svg></span>
+      <span class="brand-mark">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/>
+          <circle cx="22" cy="8" r="2.1" fill="#f6d89b"/>
+        </svg>
+      </span>
       <span>evergrove<span class="brand-dot">.</span><small>little wonders live here</small></span>
     </a>
+
     <nav class="topnav" aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
       <a href="#why-evergrove">The feeling</a>
     </nav>
+
     <div class="top-actions">
       <button class="button button-quiet button-small" id="nav-open">Open a grove <span aria-hidden="true">↗</span></button>
       <button class="button button-light button-small" id="nav-create">Create yours <span aria-hidden="true">✳</span></button>
@@ -44,88 +60,528 @@
         <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE WONDER, SHARED <span class="eyebrow-spark">✳</span></div>
         <h1>Your tree.<br /><em>Their little</em><br />surprises.</h1>
         <p class="hero-lede">A cosy corner of the internet where your favourite people leave tiny gifts, kind words and memories — all waiting for the perfect moment.</p>
+
         <div class="hero-cta">
           <button class="button button-primary" id="hero-create">Grow my grove <span class="button-arrow">↗</span></button>
           <button class="button button-outline" id="hero-open">I have an invite code <span>→</span></button>
         </div>
-        <div class="hero-proof"><div class="mini-avatars"><span>J</span><span>M</span><span>A</span><span>+</span></div><span>Made for your favourite people</span><span class="proof-separator">·</span><span class="privacy-proof"><i></i> Private by design</span></div>
+
+        <div class="hero-proof">
+          <div class="mini-avatars"><span>J</span><span>M</span><span>A</span><span>+</span></div>
+          <span>Made for your favourite people</span>
+          <span class="proof-separator">·</span>
+          <span class="privacy-proof"><i></i> Private by design</span>
+        </div>
       </div>
 
       <div class="hero-art" aria-label="A glowing 3D evergreen tree surrounded by gifts">
-        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="art-orbit orbit-a"></div>
+        <div class="art-orbit orbit-b"></div>
         <div class="art-label label-top"><span class="label-spark">✧</span> A little magic is growing</div>
+
         <div class="tree-frame">
           <canvas id="hero-tree" aria-label="Interactive 3D evergreen tree"></canvas>
-          <div class="tree-fallback" id="tree-fallback" aria-hidden="true"><div class="fallback-star">✦</div><div class="fallback-tree"><i></i><i></i><i></i><b></b></div><div class="fallback-gift gift-a"></div><div class="fallback-gift gift-b"></div></div>
+          <div class="tree-fallback" id="tree-fallback" aria-hidden="true">
+            <div class="fallback-star">✦</div>
+            <div class="fallback-tree"><i></i><i></i><i></i><b></b></div>
+            <div class="fallback-gift gift-a"></div>
+            <div class="fallback-gift gift-b"></div>
+          </div>
         </div>
-        <div class="floating-note note-one"><span class="note-icon">🎁</span><span><b>A tiny surprise</b><small>just for you</small></span><span class="note-shine">✧</span></div>
-        <div class="floating-note note-two"><span class="note-icon">💌</span><span><b>A note from Maya</b><small>“you make days brighter”</small></span></div>
+
+        <div class="floating-note note-one">
+          <span class="note-icon">🎁</span>
+          <span><b>A tiny surprise</b><small>just for you</small></span>
+          <span class="note-shine">✧</span>
+        </div>
+
+        <div class="floating-note note-two">
+          <span class="note-icon">💌</span>
+          <span><b>A note from Maya</b><small>“you make days brighter”</small></span>
+        </div>
+
         <div class="art-label label-bottom"><span class="live-dot"></span> Your people are the magic</div>
       </div>
-      <div class="hero-bottom-line"><span>01 / MAKE A GROVE</span><span>02 / INVITE YOUR PEOPLE</span><span>03 / OPEN THE MAGIC</span></div>
+
+      <div class="hero-bottom-line">
+        <span>01 / MAKE A GROVE</span>
+        <span>02 / INVITE YOUR PEOPLE</span>
+        <span>03 / OPEN THE MAGIC</span>
+      </div>
     </section>
 
     <section class="how-section section-wrap" id="how-it-works">
-      <div class="section-heading"><div><div class="eyebrow">THREE LITTLE STEPS</div><h2>Make room for <em>magic.</em></h2></div><p>No noisy feeds. No public likes.<br />Just thoughtful little things from your people.</p></div>
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">THREE LITTLE STEPS</div>
+          <h2>Make room for <em>magic.</em></h2>
+        </div>
+        <p>No noisy feeds. No public likes.<br />Just thoughtful little things from your people.</p>
+      </div>
+
       <div class="steps-grid">
-        <article class="step-card"><div class="step-num">01</div><div class="step-visual step-tree"><span>✦</span><div class="tiny-tree"><i></i><i></i><i></i><b></b></div></div><h3>Plant your tree</h3><p>Give your grove a name, choose its mood and add your avatar. Your own little space starts here.</p></article>
-        <article class="step-card step-featured"><div class="step-num">02</div><div class="step-visual step-gifts"><div class="gift-stack"><i></i><i></i><i></i></div><span class="sparkle s1">✧</span><span class="sparkle s2">✳</span></div><h3>Invite your people</h3><p>Share one private link. Friends can leave a gift and a message without making an account.</p></article>
-        <article class="step-card"><div class="step-num">03</div><div class="step-visual step-open"><div class="envelope"><span>♥</span></div><span class="open-spark">✦</span></div><h3>Open the feeling</h3><p>Choose a reveal day, then open each surprise when the moment feels just right.</p></article>
+        <article class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-visual step-tree">
+            <span>✦</span>
+            <div class="tiny-tree"><i></i><i></i><i></i><b></b></div>
+          </div>
+          <h3>Plant your tree</h3>
+          <p>Give your grove a name, choose its mood and add your avatar. Your own little space starts here.</p>
+        </article>
+
+        <article class="step-card step-featured">
+          <div class="step-num">02</div>
+          <div class="step-visual step-gifts">
+            <div class="gift-stack"><i></i><i></i><i></i></div>
+            <span class="sparkle s1">✧</span>
+            <span class="sparkle s2">✳</span>
+          </div>
+          <h3>Invite your people</h3>
+          <p>Share one private link. Friends can leave a gift and a message without making an account.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-visual step-open">
+            <div class="envelope"><span>♥</span></div>
+            <span class="open-spark">✦</span>
+          </div>
+          <h3>Open the feeling</h3>
+          <p>Choose a reveal day, then open each surprise when the moment feels just right.</p>
+        </article>
       </div>
     </section>
 
     <section class="manifesto section-wrap" id="why-evergrove">
       <div class="manifesto-orb"><span>✧</span><div class="orb-ring"></div></div>
-      <div class="manifesto-copy"><div class="eyebrow">A SMALLER, SWEETER INTERNET</div><h2>Less scrolling.<br /><em>More feeling.</em></h2><p>Evergrove is built around the things that matter: a message you keep, a memory you revisit, a surprise that arrives from someone who knows you.</p><button class="text-link" id="manifesto-create">Make a little space for that <span>↗</span></button></div>
-      <div class="manifesto-stats"><div><strong>01</strong><span>private grove<br />for your people</span></div><div><strong>∞</strong><span>little ways to<br />make someone smile</span></div><div><strong>0</strong><span>public follower<br />counts or feeds</span></div></div>
+
+      <div class="manifesto-copy">
+        <div class="eyebrow">A SMALLER, SWEETER INTERNET</div>
+        <h2>Less scrolling.<br /><em>More feeling.</em></h2>
+        <p>Evergrove is built around the things that matter: a message you keep, a memory you revisit, a surprise that arrives from someone who knows you.</p>
+        <button class="text-link" id="manifesto-create">Make a little space for that <span>↗</span></button>
+      </div>
+
+      <div class="manifesto-stats">
+        <div><strong>01</strong><span>private grove<br />for your people</span></div>
+        <div><strong>∞</strong><span>little ways to<br />make someone smile</span></div>
+        <div><strong>0</strong><span>public follower<br />counts or feeds</span></div>
+      </div>
     </section>
 
-    <section class="final-cta section-wrap"><div class="final-cta-inner"><div class="eyebrow">YOUR PEOPLE ARE WAITING</div><h2>Ready to grow<br /><em>something lovely?</em></h2><p>Start with a tree. Fill it with the people who make life feel like yours.</p><button class="button button-primary" id="bottom-create">Grow my grove <span class="button-arrow">↗</span></button><div class="final-snow snow-1">✳</div><div class="final-snow snow-2">✦</div><div class="final-snow snow-3">✧</div></div></section>
+    <section class="final-cta section-wrap">
+      <div class="final-cta-inner">
+        <div class="eyebrow">YOUR PEOPLE ARE WAITING</div>
+        <h2>Ready to grow<br /><em>something lovely?</em></h2>
+        <p>Start with a tree. Fill it with the people who make life feel like yours.</p>
+        <button class="button button-primary" id="bottom-create">Grow my grove <span class="button-arrow">↗</span></button>
+        <div class="final-snow snow-1">✳</div>
+        <div class="final-snow snow-2">✦</div>
+        <div class="final-snow snow-3">✧</div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/><circle cx="22" cy="8" r="2.1" fill="#f6d89b"/></svg></span><span>evergrove<span class="brand-dot">.</span><small>little wonders live here</small></span></a><span>Made with a little wonder <span class="footer-heart">♥</span></span><span>Private by design · © <span id="year"></span> Evergrove</span></footer>
+  <footer class="footer">
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/>
+          <circle cx="22" cy="8" r="2.1" fill="#f6d89b"/>
+        </svg>
+      </span>
+      <span>evergrove<span class="brand-dot">.</span><small>little wonders live here</small></span>
+    </a>
+    <span>Made with a little wonder <span class="footer-heart">♥</span></span>
+    <span>Private by design · © <span id="year"></span> Evergrove</span>
+  </footer>
 
   <!-- Owner workspace -->
   <section class="workspace hidden" id="workspace" aria-live="polite">
-    <header class="workspace-top"><button class="icon-button" id="back-home" aria-label="Back to home">←</button><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 44 44"><path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/></svg></span><span>evergrove<span class="brand-dot">.</span><small>your private corner</small></span></a><div class="workspace-user"><span class="workspace-mode"><i></i> YOUR PRIVATE GROVE</span><button id="workspace-avatar" class="avatar-button"></button></div></header>
+    <header class="workspace-top">
+      <button class="icon-button" id="back-home" aria-label="Back to home">←</button>
+      <a class="brand" href="#home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 44 44">
+            <path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>evergrove<span class="brand-dot">.</span><small>your private corner</small></span>
+      </a>
+      <div class="workspace-user">
+        <span class="workspace-mode"><i></i> YOUR PRIVATE GROVE</span>
+        <button id="workspace-avatar" class="avatar-button"></button>
+      </div>
+    </header>
+
     <div class="workspace-layout">
-      <aside class="sidebar"><div class="sidebar-profile"><div id="sidebar-avatar" class="profile-avatar">✳</div><div><strong id="sidebar-name">Your grove</strong><small>Owner space</small></div></div><div class="sidebar-label">YOUR SPACE</div><button class="side-link active" data-tab="overview"><span>✧</span> Overview</button><button class="side-link" data-tab="gifts"><span>♡</span> Gift box <b id="gift-count-pill">0</b></button><button class="side-link" data-tab="gallery"><span>▧</span> Memory gallery</button><button class="side-link" data-tab="settings"><span>⚙</span> Settings</button><div class="sidebar-bottom"><div class="privacy-card"><span>✦</span><strong>Your grove, your rules.</strong><p>Only people with your private invite can leave a gift. Your gallery stays yours.</p></div><button class="side-link" id="sidebar-home"><span>↗</span> Back to landing</button></div></aside>
+      <aside class="sidebar">
+        <div class="sidebar-profile">
+          <div id="sidebar-avatar" class="profile-avatar">✳</div>
+          <div><strong id="sidebar-name">Your grove</strong><small>Owner space</small></div>
+        </div>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <button class="side-link active" data-tab="overview"><span>✧</span> Overview</button>
+        <button class="side-link" data-tab="gifts"><span>♡</span> Gift box <b id="gift-count-pill">0</b></button>
+        <button class="side-link" data-tab="gallery"><span>▧</span> Memory gallery</button>
+        <button class="side-link" data-tab="settings"><span>⚙</span> Settings</button>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span>✦</span>
+            <strong>Your grove, your rules.</strong>
+            <p>Only people with your private invite can leave a gift. Your gallery stays yours.</p>
+          </div>
+          <button class="side-link" id="sidebar-home"><span>↗</span> Back to landing</button>
+        </div>
+      </aside>
+
       <div class="workspace-main">
-        <div class="workspace-heading"><div><div class="eyebrow">A LITTLE SPACE THAT'S YOURS</div><h1 id="workspace-title">Your grove is growing.</h1><p id="workspace-subtitle">The best things are the ones we share.</p></div><div class="heading-actions"><button class="button button-outline button-small" id="preview-grove">Preview invite ↗</button><button class="button button-primary button-small" id="share-grove">Share invite <span>↗</span></button></div></div>
+        <div class="workspace-heading">
+          <div>
+            <div class="eyebrow">A LITTLE SPACE THAT'S YOURS</div>
+            <h1 id="workspace-title">Your grove is growing.</h1>
+            <p id="workspace-subtitle">The best things are the ones we share.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-outline button-small" id="preview-grove">Preview invite ↗</button>
+            <button class="button button-primary button-small" id="share-grove">Share invite <span>↗</span></button>
+          </div>
+        </div>
+
         <section class="tab-panel" id="tab-overview">
-          <div class="dashboard-grid"><div class="dashboard-tree-card"><div class="card-topline"><span class="eyebrow">YOUR EVERGREEN MOMENT</span><span class="tree-status"><i></i> Growing</span></div><div class="dashboard-tree-stage"><canvas id="dashboard-tree"></canvas><div class="dashboard-fallback"><div class="fallback-star">✦</div><div class="fallback-tree"><i></i><i></i><i></i><b></b></div></div></div><div class="tree-card-bottom"><div><strong id="dashboard-grove-name">Your grove</strong><span id="reveal-label">Opening day · 25 December</span></div><button class="round-arrow" id="edit-grove">↗</button></div></div>
-            <div class="side-metrics"><div class="metric-card metric-gifts"><span class="metric-icon">🎁</span><small>GIFTS WAITING</small><strong id="metric-gifts">0</strong><span>little surprises for you</span></div><div class="metric-card metric-memories"><span class="metric-icon">✧</span><small>MEMORIES SAVED</small><strong id="metric-memories">0</strong><span>moments in your gallery</span></div><div class="invite-card"><div class="invite-card-header"><span>YOUR PRIVATE INVITE</span><span class="lock-symbol">⌑</span></div><div class="invite-code" id="invite-code-display">— — — — — —</div><button class="copy-invite" id="copy-invite">Copy invite link <span>↗</span></button></div></div></div>
-          <div class="dashboard-lower"><div class="activity-card"><div class="card-heading"><div><span class="eyebrow">THE LITTLE THINGS</span><h2>Recent activity</h2></div><button class="text-link" data-goto-tab="gifts">View gift box →</button></div><div id="activity-list" class="activity-list"><div class="empty-activity"><span>✧</span><div><strong>Your story starts here</strong><p>Share your private invite and the first little surprises will appear.</p></div></div></div></div><div class="reminder-card"><div class="reminder-art">✳</div><span class="eyebrow">A GENTLE NUDGE</span><h3>Don't miss a little surprise.</h3><p>Get a quiet notification when someone leaves a gift or when your reveal day arrives.</p><button id="enable-notifications" class="button button-dark button-small">Enable reminders <span>↗</span></button><small class="fine-print">Optional. Never needed to use your gallery.</small></div></div>
+          <div class="dashboard-grid">
+            <div class="dashboard-tree-card">
+              <div class="card-topline">
+                <span class="eyebrow">YOUR EVERGREEN MOMENT</span>
+                <span class="tree-status"><i></i> Growing</span>
+              </div>
+              <div class="dashboard-tree-stage">
+                <canvas id="dashboard-tree"></canvas>
+                <div class="dashboard-fallback">
+                  <div class="fallback-star">✦</div>
+                  <div class="fallback-tree"><i></i><i></i><i></i><b></b></div>
+                </div>
+              </div>
+              <div class="tree-card-bottom">
+                <div>
+                  <strong id="dashboard-grove-name">Your grove</strong>
+                  <span id="reveal-label">Opening day · 25 December</span>
+                </div>
+                <button class="round-arrow" id="edit-grove">↗</button>
+              </div>
+            </div>
+
+            <div class="side-metrics">
+              <div class="metric-card metric-gifts">
+                <span class="metric-icon">🎁</span>
+                <small>GIFTS WAITING</small>
+                <strong id="metric-gifts">0</strong>
+                <span>little surprises for you</span>
+              </div>
+              <div class="metric-card metric-memories">
+                <span class="metric-icon">✧</span>
+                <small>MEMORIES SAVED</small>
+                <strong id="metric-memories">0</strong>
+                <span>moments in your gallery</span>
+              </div>
+              <div class="invite-card">
+                <div class="invite-card-header">
+                  <span>YOUR PRIVATE INVITE</span>
+                  <span class="lock-symbol">⌑</span>
+                </div>
+                <div class="invite-code" id="invite-code-display">— — — — — —</div>
+                <button class="copy-invite" id="copy-invite">Copy invite link <span>↗</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-lower">
+            <div class="activity-card">
+              <div class="card-heading">
+                <div>
+                  <span class="eyebrow">THE LITTLE THINGS</span>
+                  <h2>Recent activity</h2>
+                </div>
+                <button class="text-link" data-goto-tab="gifts">View gift box →</button>
+              </div>
+              <div id="activity-list" class="activity-list">
+                <div class="empty-activity">
+                  <span>✧</span>
+                  <div>
+                    <strong>Your story starts here</strong>
+                    <p>Share your private invite and the first little surprises will appear.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="reminder-card">
+              <div class="reminder-art">✳</div>
+              <span class="eyebrow">A GENTLE NUDGE</span>
+              <h3>Don't miss a little surprise.</h3>
+              <p>Get a quiet notification when someone leaves a gift or when your reveal day arrives.</p>
+              <button id="enable-notifications" class="button button-dark button-small">Enable reminders <span>↗</span></button>
+              <small class="fine-print">Optional. Never needed to use your gallery.</small>
+            </div>
+          </div>
         </section>
-        <section class="tab-panel hidden" id="tab-gifts"><div class="panel-intro"><span class="eyebrow">WRAPPED WITH CARE</span><h2>Your gift box</h2><p>Every message is a little piece of someone thinking of you.</p></div><div id="gifts-grid" class="gifts-grid"><div class="empty-state"><span>🎁</span><h3>Nothing wrapped just yet</h3><p>Share your invite and let the good things find their way here.</p></div></div></section>
-        <section class="tab-panel hidden" id="tab-gallery"><div class="panel-intro gallery-intro"><div><span class="eyebrow">THE MOMENTS YOU KEEP</span><h2>Memory gallery</h2><p>A private little shelf for your favourite photos and moments.</p></div><button id="add-memory" class="button button-primary button-small">＋ Add a memory</button></div><div id="gallery-grid" class="gallery-grid"><div class="empty-state"><span>▧</span><h3>Your memories live here</h3><p>Add photos you want to keep close. Only you can access this gallery.</p></div></div></section>
-        <section class="tab-panel hidden" id="tab-settings"><div class="panel-intro"><span class="eyebrow">MAKE IT YOURS</span><h2>Grove settings</h2><p>Update your little corner whenever you like.</p></div><div class="settings-grid"><div class="settings-card"><h3>Your profile</h3><div class="profile-editor"><button id="change-avatar" class="avatar-upload-preview">＋</button><div><strong id="settings-name">Your name</strong><p>Your avatar is visible only where your grove is shared.</p><button class="text-link" id="settings-avatar-btn">Change avatar ↗</button></div></div><label class="field-label" for="settings-display-name">Display name</label><input id="settings-display-name" class="text-input" maxlength="32" placeholder="What should friends call you?"/><button class="button button-primary button-small" id="save-profile">Save profile</button></div><div class="settings-card"><h3>Grove details</h3><label class="field-label" for="settings-grove-name">Grove name</label><input id="settings-grove-name" class="text-input" maxlength="40"/><label class="field-label" for="settings-reveal-date">Reveal day</label><input id="settings-reveal-date" class="text-input" type="date"/><button class="button button-primary button-small" id="save-grove-settings">Save changes</button></div><div class="settings-card"><h3>Privacy & access</h3><p>Your invite code is the key to your grove. Keep it within your circle.</p><div class="settings-row"><span>Guest gifts</span><strong class="status-on">Invite-only</strong></div><div class="settings-row"><span>Memory gallery</span><strong class="status-on">Owner-only</strong></div><div class="settings-row"><span>Push reminders</span><strong id="push-setting-status">Not enabled</strong></div><button class="text-link" id="settings-notifications">Notification settings ↗</button></div></div></section>
+
+        <section class="tab-panel hidden" id="tab-gifts">
+          <div class="panel-intro">
+            <span class="eyebrow">WRAPPED WITH CARE</span>
+            <h2>Your gift box</h2>
+            <p>Every message is a little piece of someone thinking of you.</p>
+          </div>
+          <div id="gifts-grid" class="gifts-grid">
+            <div class="empty-state">
+              <span>🎁</span>
+              <h3>Nothing wrapped just yet</h3>
+              <p>Share your invite and let the good things find their way here.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel hidden" id="tab-gallery">
+          <div class="panel-intro gallery-intro">
+            <div>
+              <span class="eyebrow">THE MOMENTS YOU KEEP</span>
+              <h2>Memory gallery</h2>
+              <p>A private little shelf for your favourite photos and moments.</p>
+            </div>
+            <button id="add-memory" class="button button-primary button-small">＋ Add a memory</button>
+          </div>
+          <div id="gallery-grid" class="gallery-grid">
+            <div class="empty-state">
+              <span>▧</span>
+              <h3>Your memories live here</h3>
+              <p>Add photos you want to keep close. Only you can access this gallery.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel hidden" id="tab-settings">
+          <div class="panel-intro">
+            <span class="eyebrow">MAKE IT YOURS</span>
+            <h2>Grove settings</h2>
+            <p>Update your little corner whenever you like.</p>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3>Your profile</h3>
+              <div class="profile-editor">
+                <button id="change-avatar" class="avatar-upload-preview">＋</button>
+                <div>
+                  <strong id="settings-name">Your name</strong>
+                  <p>Your avatar is visible only where your grove is shared.</p>
+                  <button class="text-link" id="settings-avatar-btn">Change avatar ↗</button>
+                </div>
+              </div>
+              <label class="field-label" for="settings-display-name">Display name</label>
+              <input id="settings-display-name" class="text-input" maxlength="32" placeholder="What should friends call you?"/>
+              <button class="button button-primary button-small" id="save-profile">Save profile</button>
+            </div>
+
+            <div class="settings-card">
+              <h3>Grove details</h3>
+              <label class="field-label" for="settings-grove-name">Grove name</label>
+              <input id="settings-grove-name" class="text-input" maxlength="40"/>
+              <label class="field-label" for="settings-reveal-date">Reveal day</label>
+              <input id="settings-reveal-date" class="text-input" type="date"/>
+              <button class="button button-primary button-small" id="save-grove-settings">Save changes</button>
+            </div>
+
+            <div class="settings-card">
+              <h3>Privacy & access</h3>
+              <p>Your invite code is the key to your grove. Keep it within your circle.</p>
+              <div class="settings-row"><span>Guest gifts</span><strong class="status-on">Invite-only</strong></div>
+              <div class="settings-row"><span>Memory gallery</span><strong class="status-on">Owner-only</strong></div>
+              <div class="settings-row"><span>Push reminders</span><strong id="push-setting-status">Not enabled</strong></div>
+              <button class="text-link" id="settings-notifications">Notification settings ↗</button>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </section>
 
   <!-- Guest invitation view -->
   <section id="guest-view" class="guest-view hidden">
-    <header class="guest-top"><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 44 44"><path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/></svg></span><span>evergrove<span class="brand-dot">.</span><small>little wonders live here</small></span></a><span class="guest-private"><i></i> PRIVATE INVITE</span></header>
-    <div class="guest-layout"><div class="guest-tree-panel"><div class="eyebrow">YOU'RE PART OF THE MAGIC</div><h1 id="guest-title">Leave a little<br /><em>something lovely.</em></h1><p id="guest-intro">A kind note, a tiny wish, a memory. Wrap it up for someone special.</p><div class="guest-tree-wrap"><canvas id="guest-tree"></canvas><div class="guest-fallback"><div class="fallback-star">✦</div><div class="fallback-tree"><i></i><i></i><i></i><b></b></div></div></div><div class="guest-reveal-pill"><span>✧</span><span id="guest-reveal-label">The surprises open soon</span></div></div><div class="guest-form-panel"><div class="guest-form-heading"><span class="eyebrow">A GIFT FROM YOU</span><h2>Make it <em>personal.</em></h2><p>Your message will be tucked away until reveal day.</p></div><form id="gift-form"><label class="field-label" for="sender-name">Your name <span>OPTIONAL</span></label><input class="text-input" id="sender-name" maxlength="32" placeholder="A name they'll recognise" autocomplete="nickname"/><label class="field-label" for="gift-message">Your little note <span>REQUIRED</span></label><textarea class="text-input message-input" id="gift-message" maxlength="500" required placeholder="Something kind, funny, or just very you..."></textarea><div class="message-count"><span>Keep it kind ✨</span><span id="message-count">0 / 500</span></div><div class="field-label gift-mood-label">Pick a little wrapping</div><div class="emoji-picker" id="emoji-picker"><button type="button" class="emoji-choice selected" data-emoji="🎁">🎁</button><button type="button" class="emoji-choice" data-emoji="💌">💌</button><button type="button" class="emoji-choice" data-emoji="⭐">⭐</button><button type="button" class="emoji-choice" data-emoji="🧸">🧸</button><button type="button" class="emoji-choice" data-emoji="🌷">🌷</button><button type="button" class="emoji-choice" data-emoji="🍪">🍪</button></div><button class="button button-primary gift-submit" type="submit">Wrap my little gift <span class="button-arrow">↗</span></button><div class="guest-safe"><span>⌑</span> Your gift is private and only the grove owner can open it.</div></form><div id="gift-success" class="gift-success hidden"><div class="success-icon">✧</div><h2>It's tucked in.</h2><p>Your little surprise is safely waiting under the tree. That's a lovely thing to do.</p><button class="button button-outline" id="another-gift">Leave another little gift</button></div></div></div>
+    <header class="guest-top">
+      <a class="brand" href="#home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 44 44">
+            <path d="M22 5 10 21h7L8 31h10v8h8v-8h10l-9-10h7L22 5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>evergrove<span class="brand-dot">.</span><small>little wonders live here</small></span>
+      </a>
+      <span class="guest-private"><i></i> PRIVATE INVITE</span>
+    </header>
+
+    <div class="guest-layout">
+      <div class="guest-tree-panel">
+        <div class="eyebrow">YOU'RE PART OF THE MAGIC</div>
+        <h1 id="guest-title">Leave a little<br /><em>something lovely.</em></h1>
+        <p id="guest-intro">A kind note, a tiny wish, a memory. Wrap it up for someone special.</p>
+        <div class="guest-tree-wrap">
+          <canvas id="guest-tree"></canvas>
+          <div class="guest-fallback">
+            <div class="fallback-star">✦</div>
+            <div class="fallback-tree"><i></i><i></i><i></i><b></b></div>
+          </div>
+        </div>
+        <div class="guest-reveal-pill">
+          <span>✧</span>
+          <span id="guest-reveal-label">The surprises open soon</span>
+        </div>
+      </div>
+
+      <div class="guest-form-panel">
+        <div class="guest-form-heading">
+          <span class="eyebrow">A GIFT FROM YOU</span>
+          <h2>Make it <em>personal.</em></h2>
+          <p>Your message will be tucked away until reveal day.</p>
+        </div>
+
+        <form id="gift-form">
+          <label class="field-label" for="sender-name">Your name <span>OPTIONAL</span></label>
+          <input class="text-input" id="sender-name" maxlength="32" placeholder="A name they'll recognise" autocomplete="nickname"/>
+
+          <label class="field-label" for="gift-message">Your little note <span>REQUIRED</span></label>
+          <textarea class="text-input message-input" id="gift-message" maxlength="500" required placeholder="Something kind, funny, or just very you..."></textarea>
+
+          <div class="message-count"><span>Keep it kind ✨</span><span id="message-count">0 / 500</span></div>
+
+          <div class="field-label gift-mood-label">Pick a little wrapping</div>
+          <div class="emoji-picker" id="emoji-picker">
+            <button type="button" class="emoji-choice selected" data-emoji="🎁">🎁</button>
+            <button type="button" class="emoji-choice" data-emoji="💌">💌</button>
+            <button type="button" class="emoji-choice" data-emoji="⭐">⭐</button>
+            <button type="button" class="emoji-choice" data-emoji="🧸">🧸</button>
+            <button type="button" class="emoji-choice" data-emoji="🌷">🌷</button>
+            <button type="button" class="emoji-choice" data-emoji="🍪">🍪</button>
+          </div>
+
+          <button class="button button-primary gift-submit" type="submit">Wrap my little gift <span class="button-arrow">↗</span></button>
+          <div class="guest-safe"><span>⌑</span> Your gift is private and only the grove owner can open it.</div>
+        </form>
+
+        <div id="gift-success" class="gift-success hidden">
+          <div class="success-icon">✧</div>
+          <h2>It's tucked in.</h2>
+          <p>Your little surprise is safely waiting under the tree. That's a lovely thing to do.</p>
+          <button class="button button-outline" id="another-gift">Leave another little gift</button>
+        </div>
+      </div>
+    </div>
+
     <footer class="guest-footer">A little wonder, shared. <span>Made with ♥ on Evergrove</span></footer>
   </section>
 
   <!-- Modals -->
   <div class="modal-backdrop hidden" id="modal-backdrop"></div>
+
   <section class="modal hidden" id="create-modal" role="dialog" aria-modal="true" aria-labelledby="create-title">
-    <button class="modal-close" data-close-modal aria-label="Close">×</button><div class="modal-top-icon">✳</div><div class="eyebrow">PLANT SOMETHING LOVELY</div><h2 id="create-title">Let's grow your <em>grove.</em></h2><p class="modal-lede">A few little details, and your tree is ready for its people.</p>
-    <form id="create-form"><div class="avatar-create-row"><button type="button" id="create-avatar-button" class="avatar-create"><span>＋</span><small>Add avatar</small></button><div><strong>Your little profile</strong><p>Choose a photo or keep the star. You can change it later.</p></div></div><label class="field-label" for="create-name">What should we call you?</label><input class="text-input" id="create-name" maxlength="32" required placeholder="Your name" autocomplete="nickname"/><label class="field-label" for="create-grove-name">Name your grove</label><input class="text-input" id="create-grove-name" maxlength="40" required placeholder="e.g. The Winter Garden"/><div class="two-fields"><div><label class="field-label" for="create-reveal-date">Reveal day</label><input class="text-input" id="create-reveal-date" type="date" required/></div><div><label class="field-label" for="create-theme">Tree mood</label><select class="text-input" id="create-theme"><option value="evergreen">Evergreen glow</option><option value="candy">Candy winter</option><option value="starlight">Starlight gold</option></select></div></div><div class="modal-note"><span>⌑</span> Your grove is private. Friends need your invite link to leave a gift.</div><button class="button button-primary modal-submit" type="submit">Create my grove <span>↗</span></button></form>
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="modal-top-icon">✳</div>
+    <div class="eyebrow">PLANT SOMETHING LOVELY</div>
+    <h2 id="create-title">Let's grow your <em>grove.</em></h2>
+    <p class="modal-lede">A few little details, and your tree is ready for its people.</p>
+
+    <form id="create-form">
+      <div class="avatar-create-row">
+        <button type="button" id="create-avatar-button" class="avatar-create"><span>＋</span><small>Add avatar</small></button>
+        <div><strong>Your little profile</strong><p>Choose a photo or keep the star. You can change it later.</p></div>
+      </div>
+
+      <label class="field-label" for="create-name">What should we call you?</label>
+      <input class="text-input" id="create-name" maxlength="32" required placeholder="Your name" autocomplete="nickname"/>
+
+      <label class="field-label" for="create-grove-name">Name your grove</label>
+      <input class="text-input" id="create-grove-name" maxlength="40" required placeholder="e.g. The Winter Garden"/>
+
+      <div class="two-fields">
+        <div>
+          <label class="field-label" for="create-reveal-date">Reveal day</label>
+          <input class="text-input" id="create-reveal-date" type="date" required/>
+        </div>
+        <div>
+          <label class="field-label" for="create-theme">Tree mood</label>
+          <select class="text-input" id="create-theme">
+            <option value="evergreen">Evergreen glow</option>
+            <option value="candy">Candy winter</option>
+            <option value="starlight">Starlight gold</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-note"><span>⌑</span> Your grove is private. Friends need your invite link to leave a gift.</div>
+      <button class="button button-primary modal-submit" type="submit">Create my grove <span>↗</span></button>
+    </form>
   </section>
 
-  <section class="modal hidden" id="open-modal" role="dialog" aria-modal="true" aria-labelledby="open-title"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="modal-top-icon">⌑</div><div class="eyebrow">A LITTLE INVITATION</div><h2 id="open-title">Find your <em>grove.</em></h2><p class="modal-lede">Enter the private invite code your friend shared with you.</p><form id="open-form"><label class="field-label" for="invite-code-input">INVITE CODE</label><input class="text-input invite-input" id="invite-code-input" maxlength="10" required placeholder="e.g. 4F8A2C91D0" autocomplete="off"/><button class="button button-primary modal-submit" type="submit">Open invitation <span>↗</span></button><p class="form-footnote">No account needed to leave a gift.</p></form></section>
+  <section class="modal hidden" id="open-modal" role="dialog" aria-modal="true" aria-labelledby="open-title">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="modal-top-icon">⌑</div>
+    <div class="eyebrow">A LITTLE INVITATION</div>
+    <h2 id="open-title">Find your <em>grove.</em></h2>
+    <p class="modal-lede">Enter the private invite code your friend shared with you.</p>
 
-  <section class="modal hidden" id="memory-modal" role="dialog" aria-modal="true" aria-labelledby="memory-title"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="modal-top-icon">▧</div><div class="eyebrow">SAVE A LITTLE MOMENT</div><h2 id="memory-title">Keep this <em>close.</em></h2><p class="modal-lede">Add a photo to your private memory gallery.</p><form id="memory-form"><label class="upload-drop" for="memory-file"><span>＋</span><strong>Choose a photo</strong><small>JPG, PNG or WebP · up to 8 MB</small><img id="memory-preview" class="hidden" alt="Selected memory preview"/></label><input id="memory-file" type="file" accept="image/jpeg,image/png,image/webp" hidden/><label class="field-label" for="memory-caption">A little caption <span>OPTIONAL</span></label><input class="text-input" id="memory-caption" maxlength="80" placeholder="A moment worth keeping..."/><button class="button button-primary modal-submit" type="submit">Save to gallery <span>↗</span></button></form></section>
+    <form id="open-form">
+      <label class="field-label" for="invite-code-input">INVITE CODE</label>
+      <input class="text-input invite-input" id="invite-code-input" maxlength="10" required placeholder="e.g. 4F8A2C91D0" autocomplete="off"/>
+      <button class="button button-primary modal-submit" type="submit">Open invitation <span>↗</span></button>
+      <p class="form-footnote">No account needed to leave a gift.</p>
+    </form>
+  </section>
 
-  <section class="modal hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="modal-top-icon">✉</div><div class="eyebrow">YOUR GROVE, ON EVERY DEVICE</div><h2 id="auth-title">Save your <em>space.</em></h2><p class="modal-lede">Add an email to keep your grove and memories synced across devices. This is optional in the local preview.</p><form id="auth-form"><label class="field-label" for="auth-email">EMAIL ADDRESS</label><input class="text-input" id="auth-email" type="email" required placeholder="you@example.com" autocomplete="email"/><button class="button button-primary modal-submit" type="submit">Email me a sign-in link <span>↗</span></button><p id="auth-message" class="form-footnote">We'll send a one-time sign-in link. No password to remember.</p></form></section>
+  <section class="modal hidden" id="memory-modal" role="dialog" aria-modal="true" aria-labelledby="memory-title">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="modal-top-icon">▧</div>
+    <div class="eyebrow">SAVE A LITTLE MOMENT</div>
+    <h2 id="memory-title">Keep this <em>close.</em></h2>
+    <p class="modal-lede">Add a photo to your private memory gallery.</p>
+
+    <form id="memory-form">
+      <label class="upload-drop" for="memory-file">
+        <span>＋</span>
+        <strong>Choose a photo</strong>
+        <small>JPG, PNG or WebP · up to 8 MB</small>
+        <img id="memory-preview" class="hidden" alt="Selected memory preview"/>
+      </label>
+      <input id="memory-file" type="file" accept="image/jpeg,image/png,image/webp" hidden/>
+      <label class="field-label" for="memory-caption">A little caption <span>OPTIONAL</span></label>
+      <input class="text-input" id="memory-caption" maxlength="80" placeholder="A moment worth keeping..."/>
+      <button class="button button-primary modal-submit" type="submit">Save to gallery <span>↗</span></button>
+    </form>
+  </section>
+
+  <section class="modal hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div class="modal-top-icon">✉</div>
+    <div class="eyebrow">YOUR GROVE, ON EVERY DEVICE</div>
+    <h2 id="auth-title">Save your <em>space.</em></h2>
+    <p class="modal-lede">Add an email to keep your grove and memories synced across devices. This is optional in the local preview.</p>
+
+    <form id="auth-form">
+      <label class="field-label" for="auth-email">EMAIL ADDRESS</label>
+      <input class="text-input" id="auth-email" type="email" required placeholder="you@example.com" autocomplete="email"/>
+      <button class="button button-primary modal-submit" type="submit">Email me a sign-in link <span>↗</span></button>
+      <p id="auth-message" class="form-footnote">We'll send a one-time sign-in link. No password to remember.</p>
+    </form>
+  </section>
 
   <input type="file" id="avatar-file" accept="image/jpeg,image/png,image/webp" hidden />
   <div class="toast hidden" id="toast" role="status"></div>
+
+  <!-- Existing Evergrove application logic -->
   <script type="module" src="./src/main.js"></script>
+
+  <!-- Cinematic scroll and atmosphere upgrade -->
+  <script type="module" src="./src/cinematic-upgrade.js"></script>
 </body>
 </html>
